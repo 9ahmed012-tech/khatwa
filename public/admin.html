@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | خطوة</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--p:#6240a5;--pd:#4c2d88;--pl:#f0eafb;--b:#e9e6f0;--t:#1f1b2d;--m:#8a849a}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#faf9fc;color:var(--t);line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:22px;color:var(--pd);margin:6px 0 2px}.sub{color:var(--m);font-size:14px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--b);border-radius:18px;padding:18px;margin-bottom:12px}
+input{width:100%;padding:12px 14px;border:1px solid #ddd6ea;border-radius:12px;font:inherit;font-size:16px;margin-bottom:10px;direction:ltr;text-align:left}
+button{font:inherit;cursor:pointer}.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700}
+.btn.l{background:var(--pl);color:var(--p)}.btn.r{background:#fbe9e7;color:#b3261e}.btn:disabled{opacity:.6}
+.msg{min-height:22px;font-weight:700;font-size:14px}.err{color:#b3261e}.ok{color:#28775d}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#fff;border:1px solid var(--b);border-radius:14px;padding:10px;text-align:center}.stats b{display:block;font-size:22px;color:var(--p)}
+.u{display:flex;gap:12px;align-items:center}.av{width:48px;height:48px;border-radius:50%;background:var(--pl);color:var(--p);display:grid;place-items:center;overflow:hidden;font-weight:800;flex-shrink:0}.av img{width:100%;height:100%;object-fit:cover}
+.i{flex:1;min-width:0}.i b{display:block}.i small{color:var(--m);display:block;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;background:#fbe9e7;color:#b3261e;margin-inline-start:6px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.ev{margin-top:10px;font-size:13px;color:#4b4560;border-top:1px dashed var(--b);padding-top:8px}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;border:1px solid var(--b);background:#fff;border-radius:12px;padding:10px 4px;font-weight:700;color:var(--m)}.seg button.on{background:var(--p);color:#fff;border-color:var(--p)}.hint{font-size:13px;color:var(--m);margin:4px 0 0}.tag.w{background:#f6ecd4;color:#8a6a1f}.tag.g{background:#e4f4ec;color:#28775d}
+.stats{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.stats div{cursor:pointer}.stats div.on{border-color:var(--p);background:var(--pl)}.pwr{display:flex;gap:8px;margin-top:10px}.pwr input{margin:0;direction:ltr}.pwr .btn{white-space:nowrap}.rq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--b)}.rq:first-child{border-top:0}.rq .n{flex:1;min-width:120px}.rq small{display:block;color:var(--m)}h2{font-size:17px;margin:14px 0 8px;color:var(--pd)}
+.meta{font-size:13px;color:var(--m);margin-top:6px}
+</style>
+<style>.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.dash div{background:#fff;border:1px solid var(--b);border-radius:14px;padding:10px;text-align:center}.dash b{display:block;font-size:22px;color:var(--p)}.dash small{color:var(--m)}.chart{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:8px}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--m)}.chart i{display:block;width:100%;background:var(--p);border-radius:6px 6px 0 0;min-height:2px}.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.bar span{width:90px}.bar u{display:block;height:10px;background:var(--p);border-radius:5px;text-decoration:none}.bar em{font-style:normal;color:var(--m);font-size:12px}#q{width:100%;margin:6px 0 10px}</style></head>
+<body>
+<div class="wrap">
+  <div id="login" class="card" hidden>
+    <h1>لوحة التحكم</h1><p class="sub">دخول محمي.</p>
+    <form id="lf"><input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password" required><div id="lm" class="msg" role="status"></div><button class="btn" type="submit" style="width:100%">دخول</button></form>
+  </div>
+  <div id="app" hidden>
+    <div class="top"><div><h1>لوحة التحكم</h1><p class="sub" id="who"></p></div><button class="btn l" id="out" type="button">خروج</button></div>
+    <div id="reqBox"><h2 id="reqH">🔔 طلبات الدخول المؤقت</h2><div class="card" id="reqList"></div></div>
+    <div class="card"><b>حالة الموقع</b><div class="seg" id="seg"><button type="button" data-m="open">شغّل</button><button type="button" data-m="stopped">وقف</button><button type="button" data-m="password">باسورد</button></div><p class="hint" id="hint"></p>
+      <div class="pwr"><input id="spw" type="text" placeholder="باسورد الموقع للزوّار" autocomplete="off"><button class="btn l" id="spwSave" type="button">حفظ الباسورد</button></div><p class="hint" id="pwState"></p></div>
+    <div class="card"><b>إشعارات التحديثات</b><p class="hint">المشتركين في الإشعارات دلوقتي: <b id="pnN">0</b></p>
+      <input id="pnT" type="text" maxlength="80" placeholder="عنوان الإشعار" style="direction:rtl;text-align:right">
+      <input id="pnB" type="text" maxlength="240" placeholder="نص الإشعار" style="direction:rtl;text-align:right">
+      <div class="seg" id="pnSeg"><button type="button" data-t="all" class="on">ابعت للكل</button><button type="button" data-t="one">لمستخدم واحد</button></div>
+      <div id="pnOne" hidden><input id="pnQ" type="search" placeholder="ابحث بالاسم أو الإيميل" style="direction:rtl;text-align:right"><div id="pnRes"></div><p class="hint" id="pnPick">لم يتم اختيار مستخدم بعد.</p></div>
+      <button class="btn" id="pnSend" type="button" style="width:100%">إرسال الإشعار</button>
+      <div id="pnMsg" class="msg" role="status"></div>
+      <div id="pnLog" class="meta"></div>
+      <p class="hint">الإشعار بيتسجّل هنا وبيتبعت خلال دقايق من نظام الإرسال. حالته هتظهر تحت في «آخر الإرسالات».</p></div>
+    <div class="dash"><div><b id="dV">0</b><small>زوّار النهارده</small></div><div><b id="dA">0</b><small>مستخدمين نشطين النهارده</small></div></div>
+    <div class="card"><b>زوّار آخر 7 أيام</b><div class="chart" id="chart"></div></div>
+    <div class="card"><b>أكتر الأقسام استخدامًا</b><div id="secBars"></div></div>
+    <div class="card"><b>آخر المستخدمين نشاطًا</b><div id="lastAct"></div></div>
+    <div class="stats"><div data-f="all"><b id="sN">0</b>مستخدم</div><div data-f="photo"><b id="sP">0</b>بصورة</div><div data-f="blocked"><b id="sB">0</b>محظور</div><div data-f="req"><b id="sR">0</b>طلبات</div><div data-f="geo" style="grid-column:1/-1"><b id="sC">0</b>الدول</div></div>
+    <div id="geoBox" hidden><h2>الدول</h2><div id="geoList"></div></div>
+    <input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل">
+    <h2 id="lt">كل المستخدمين</h2>
+    <div id="am" class="msg" role="status"></div>
+    <div id="list"></div>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, addDoc, collection, updateDoc, onSnapshot, deleteField, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCUbSZaateEBBUfnKBSvpL2Ofvltdn00kU",authDomain:"khatwa-edu-e3f48.firebaseapp.com",projectId:"khatwa-edu-e3f48",storageBucket:"khatwa-edu-e3f48.firebasestorage.app",messagingSenderId:"185786071469",appId:"1:185786071469:web:acf75c78056ad1b2ee0924"});
+const auth=getAuth(app),db=getFirestore(app);
+const $=i=>document.getElementById(i);
+const say=(id,t,c)=>{const m=$(id);m.textContent=t;m.className="msg "+(c||"")};
+const fmt=t=>t?new Date(t).toLocaleString("ar-EG-u-nu-latn",{dateStyle:"medium",timeStyle:"short"}):"غير معروف";
+const SECN={home:"الرئيسية",curriculum:"المواد الدراسية",subject:"صفحة مادة",["ai-assistant"]:"المساعد",planner:"أهدافي والمهام",programming:"البرمجة",learn:"التعليم",account:"الحساب",contact:"التواصل",login:"تسجيل الدخول",register:"إنشاء حساب"};
+const EV={signup:"سجّل حساب",name:"غيّر الاسم",photo:"حط صورة",photo_removed:"مسح الصورة"};
+$("lf").addEventListener("submit",async e=>{e.preventDefault();say("lm","لحظة...","ok");
+  try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value);}catch{say("lm","البريد أو كلمة المرور غلط.","err");}});
+$("out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  if(!u){$("app").hidden=true;$("login").hidden=false;return;}
+  let ok=false;try{ok=(await getDoc(doc(db,"admins",u.uid))).exists();}catch{}
+  if(!ok){await signOut(auth);say("lm","الحساب ده مش مصرّح له بالدخول هنا.","err");return;}
+  $("login").hidden=true;$("app").hidden=false;$("who").textContent=u.email;load();watchReqs();
+});
+const HINT={open:"أي حد معاه اللينك يقدر يدخل.",stopped:"الزوّار بيشوفوا «الموقع غير متاح حاليًا». وممكن يطلبوا دخول مؤقت.",password:"الزوّار لازم يكتبوا باسورد الموقع، أو يطلبوا دخول مؤقت."};
+let MODE="open",CFG={},USERS=[],REQS=[],FILTER="all";
+const b64=u=>btoa(String.fromCharCode(...u));
+async function pwHash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:"SHA-256"},k,256);return b64(new Uint8Array(bits));}
+async function setMode(m){
+  if(m==="password"&&!CFG.pwHash&&!$("spw").value.trim()){say("am","اكتب باسورد الموقع الأول واضغط «حفظ الباسورد».","err");return;}
+  try{if(m==="password"&&$("spw").value.trim())await savePw();await setDoc(doc(db,"config","site"),{mode:m,updated:Date.now()},{merge:true});MODE=m;CFG.mode=m;paintMode();say("am","اتحفظت حالة الموقع.","ok");}catch{say("am","فشل حفظ الحالة.","err");}
+}
+async function savePw(){
+  const v=$("spw").value.trim();if(v.length<4){say("am","الباسورد لازم 4 حروف أو أكتر.","err");throw 0;}
+  const salt=b64(crypto.getRandomValues(new Uint8Array(16)));const h=await pwHash(v,salt);
+  await setDoc(doc(db,"config","site"),{pwSalt:salt,pwHash:h,updated:Date.now()},{merge:true});CFG.pwHash=h;CFG.pwSalt=salt;$("spw").value="";paintMode();say("am","اتحفظ الباسورد.","ok");
+}
+$("spwSave").onclick=()=>savePw().catch(()=>{});
+function paintMode(){document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===MODE));$("hint").textContent=HINT[MODE]+(MODE==="open"?" الموقع شغال دلوقتي لأي حد معاه اللينك.":" وهيفتح للجميع لوحده يوم 20 فبراير 2027.");$("pwState").textContent=CFG.pwHash?"فيه باسورد محفوظ. اكتب جديد لتغييره. أول ما تحفظ باسورد جديد، كل اللي داخلين دلوقتي هيطلعوا بره ويُطلب منهم الباسورد الجديد (بياناتهم وتقدمهم بيفضلوا زي ما هي). الباسورد درع بسيط وليس حماية قوية.":"لسه ما فيش باسورد.";}
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll(".stats div").forEach(d=>d.onclick=()=>{FILTER=d.dataset.f;render();if(FILTER==="geo")showGeo();if(FILTER==="req")$("reqBox").scrollIntoView({behavior:"smooth"});});
+function mk(t,cl,f){const b=document.createElement("button");b.type="button";b.className=cl;b.textContent=t;b.onclick=f;return b;}
+let VIS=[],SEC=[];
+const cname=c=>{try{return new Intl.DisplayNames(["ar"],{type:"region"}).of(c)||c}catch{return c}};
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
+function dash(){
+  const today=dkey(Date.now());
+  $("dV").textContent=new Set(VIS.filter(x=>dkey(x.t)===today).map(x=>x.v||x.id)).size;
+  $("dA").textContent=USERS.filter(x=>x.lastSeen&&dkey(x.lastSeen)===today).length;
+  const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);days.push({k:dkey(d),l:d.toLocaleDateString("ar-EG",{weekday:"short"}),n:0});}
+  days.forEach(d=>d.n=new Set(VIS.filter(x=>dkey(x.t)===d.k).map(x=>x.v||x.id)).size);
+  const mx=Math.max(1,...days.map(d=>d.n)),C=$("chart");C.textContent="";
+  days.forEach(d=>{const c=document.createElement("div");const n=document.createElement("span");n.textContent=d.n;const i=document.createElement("i");i.style.height=Math.round(d.n/mx*60)+"px";const l=document.createElement("span");l.textContent=d.l;c.append(n,i,l);C.appendChild(c);});
+  const cnt={};SEC.forEach(x=>{if(x.s)cnt[x.s]=(cnt[x.s]||0)+1;});
+  const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),B=$("secBars");B.textContent="";
+  if(!rows.length){const p=document.createElement("div");p.className="hint";p.textContent="لسه مفيش بيانات أقسام.";B.appendChild(p);}
+  const m2=rows.length?rows[0][1]:1;
+  rows.forEach(([s,n])=>{const r=document.createElement("div");r.className="bar";const a1=document.createElement("span");a1.textContent=SECN[s]||s;const u=document.createElement("u");u.style.width=Math.max(4,Math.round(n/m2*100))+"px";const e=document.createElement("em");e.textContent=n;r.append(a1,u,e);B.appendChild(r);});
+  const L=$("lastAct");L.textContent="";
+  const act=USERS.filter(x=>x.lastSeen||x.updated).sort((a,b)=>(b.lastSeen||b.updated||0)-(a.lastSeen||a.updated||0)).slice(0,5);
+  if(!act.length){const p=document.createElement("div");p.className="hint";p.textContent="مفيش نشاط.";L.appendChild(p);}
+  act.forEach(x=>{const r=document.createElement("div");r.className="rq";const n=document.createElement("div");n.className="n";const b=document.createElement("b");b.textContent=x.nick||(x.profile&&x.profile.name)||"من غير اسم";const sm=document.createElement("small");sm.textContent=fmt(x.lastSeen||x.updated);n.append(b,sm);r.appendChild(n);L.appendChild(r);});
+}
+function geoData(){
+  const m={};const ensure=c=>m[c]||(m[c]={c,v:new Set(),u:0});
+  VIS.forEach(x=>{if(x.c)ensure(x.c).v.add(x.v||x.id)});USERS.forEach(x=>{if(x.country)ensure(x.country).u++});
+  return Object.values(m).sort((a,b)=>(b.v.size+b.u)-(a.v.size+a.u));
+}
+function showGeo(){
+  const g=geoData(),L=$("geoList");L.textContent="";
+  if(!g.length){const p=document.createElement("div");p.className="hint";p.textContent="لسه مفيش بيانات دول.";L.appendChild(p);}
+  g.forEach(x=>{const r=document.createElement("div");r.className="rq";const n=document.createElement("div");n.className="n";const b=document.createElement("b");b.textContent=flag(x.c)+" "+cname(x.c)+" ("+x.c+")";const sm=document.createElement("small");sm.textContent=x.v.size+" زائر | "+x.u+" مستخدم مسجّل";n.append(b,sm);r.appendChild(n);L.appendChild(r);});
+  $("sC").textContent=g.length;
+}
+async function load(){
+  say("am","بنحمّل...","ok");
+  try{
+    try{const c=await getDoc(doc(db,"config","site"));CFG=c.exists()?c.data():{};MODE=CFG.mode==="closed"||CFG.mode==="invite"?"stopped":(CFG.mode||"open");}catch{}
+    paintMode();
+    const snap=await getDocs(collection(db,"users"));
+    USERS=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));
+    try{const vs=await getDocs(collection(db,"visits"));VIS=vs.docs.map(d=>({id:d.id,...d.data()}));}catch{}
+    loadPush();
+    try{const ss=await getDocs(collection(db,"secviews"));SEC=ss.docs.map(d=>d.data());}catch{}
+    $("sC").textContent=geoData().length;dash();
+    say("am","","");render();
+  }catch{say("am","مقدرناش نحمّل البيانات.","err");}
+}
+let rqStarted=false;
+function watchReqs(){
+  if(rqStarted)return;rqStarted=true;
+  onSnapshot(collection(db,"accessRequests"),s=>{REQS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,40);renderReqs();},()=>{});
+  setInterval(renderReqs,20000);
+}
+function renderReqs(){
+  const L=$("reqList");L.textContent="";
+  const pend=REQS.filter(r=>r.status==="pending");$("sR").textContent=pend.length;$("reqH").textContent="🔔 طلبات الدخول المؤقت"+(pend.length?" ("+pend.length+")":"");
+  const show=REQS.filter(r=>r.status==="pending"||(r.status==="approved"&&r.until>Date.now()));
+  if(!show.length){const p=document.createElement("div");p.className="hint";p.textContent="مفيش طلبات دلوقتي.";L.appendChild(p);return;}
+  show.forEach(r=>{
+    const row=document.createElement("div");row.className="rq";
+    const n=document.createElement("div");n.className="n";const b=document.createElement("b");b.textContent=r.name||"زائر";const sm=document.createElement("small");
+    sm.textContent=r.status==="approved"?"داخل. فاضل "+Math.max(1,Math.ceil((r.until-Date.now())/60000))+" دقيقة":"طلب "+fmt(r.t);n.append(b,sm);row.appendChild(n);
+    if(r.status==="pending"){[5,10,30].forEach(m=>row.appendChild(mk(m+" د","btn l",()=>decide(r.id,{status:"approved",until:Date.now()+m*60000,mins:m}))));row.appendChild(mk("رفض","btn r",()=>decide(r.id,{status:"denied"})));}
+    else row.appendChild(mk("إنهاء","btn r",()=>decide(r.id,{status:"denied",until:0})));
+    L.appendChild(row);
+  });
+}
+async function decide(id,data){try{await updateDoc(doc(db,"accessRequests",id),data);}catch{say("am","فشل التعديل.","err");}}
+$("q").addEventListener("input",()=>render());
+function render(){
+  $("sN").textContent=USERS.length;$("sB").textContent=USERS.filter(x=>x.blocked).length;$("sP").textContent=USERS.filter(x=>x.photo).length;
+  document.querySelectorAll(".stats div").forEach(d=>d.classList.toggle("on",d.dataset.f===FILTER));
+  $("geoBox").hidden=FILTER!=="geo";if(FILTER==="geo"){$("lt").textContent="المستخدمين حسب الدولة";}
+  const T={geo:"كل المستخدمين",all:"كل المستخدمين",photo:"المستخدمين اللي عندهم صورة",blocked:"المحظورين",req:"كل المستخدمين"};if(FILTER!=="geo")$("lt").textContent=T[FILTER];
+  const qq=($("q").value||"").trim().toLowerCase();let list=USERS;if(qq)list=list.filter(x=>((x.nick||"")+" "+((x.profile&&x.profile.name)||"")+" "+((x.profile&&x.profile.email)||"")).toLowerCase().includes(qq));if(FILTER==="photo")list=list.filter(x=>x.photo);if(FILTER==="blocked")list=list.filter(x=>x.blocked);
+  const L=$("list");L.textContent="";
+  if(!list.length){say("am","مفيش حد هنا.","");}
+  list.forEach(x=>L.appendChild(card(x)));
+}
+function card(x){
+  const c=document.createElement("div");c.className="card";
+  const nm=x.nick||(x.profile&&x.profile.name)||"من غير اسم",em=(x.profile&&x.profile.email)||"";
+  const u=document.createElement("div");u.className="u";
+  const av=document.createElement("div");av.className="av";
+  if(x.photo){const im=document.createElement("img");im.alt="";im.src=x.photo;av.appendChild(im);}else av.textContent=nm.trim().charAt(0);
+  const i=document.createElement("div");i.className="i";
+  const b=document.createElement("b");b.textContent=nm;
+  if(x.blocked){const t=document.createElement("span");t.className="tag";t.textContent="محظور";b.appendChild(t);}
+  if(x.dup){const t=document.createElement("span");t.className="tag w";t.textContent="حساب مكرر";b.appendChild(t);}
+  const s=document.createElement("small");s.textContent=em;i.append(b,s);u.append(av,i);c.appendChild(u);
+  const m=document.createElement("div");m.className="meta";
+  m.textContent="سجّل: "+fmt(x.created)+" | آخر نشاط: "+fmt(x.updated)+(x.kickedAt?" | آخر إزالة: "+fmt(x.kickedAt):"");c.appendChild(m);
+  const D=(x.data&&typeof x.data==="object")?x.data:{};
+  const J=v=>{try{return v?JSON.parse(v):null}catch{return null}};
+  const LAST=J(D["khatwa-last"]),TD=J(D["khatwa-track-done"])||{},EXD=J(D["khatwa-exam-done"])||{};
+  const TRN={arabic:"العربية",english:"الإنجليزية",fin:"الثقافة المالية",hist:"التاريخ",progai:"البرمجة والذكاء الاصطناعي",html:"HTML",css:"CSS",js:"JavaScript",python:"Python"};
+  const pm=document.createElement("div");pm.className="meta";
+  pm.textContent="آخر درس: "+(LAST&&LAST.title?LAST.title:"مفيش")+(LAST&&LAST.at?" — "+fmt(LAST.at):"")+" | آخر مزامنة: "+fmt(x.updated);c.appendChild(pm);
+  const cnt=Object.keys(TD).filter(k=>Array.isArray(TD[k])&&TD[k].length).map(k=>(TRN[k]||k)+" "+TD[k].length);
+  const exn=Object.keys(EXD).reduce((a,k)=>a+Object.keys(EXD[k]||{}).length,0);
+  const pm2=document.createElement("div");pm2.className="meta";
+  pm2.textContent="دروس خلصت: "+(cnt.length?cnt.join(" · "):"ولا درس")+" | امتحانات وحدة: "+exn;c.appendChild(pm2);
+  const r=document.createElement("div");r.className="row";
+  const ev=document.createElement("div");ev.className="ev";ev.hidden=true;
+  const be=mk("النشاط","btn l",async()=>{if(!ev.hidden){ev.hidden=true;return;}ev.hidden=false;ev.textContent="بنحمّل...";
+    try{const q=await getDocs(query(collection(db,"users",x.id,"events"),orderBy("t","desc"),limit(15)));ev.textContent="";
+      if(q.empty)ev.textContent="مفيش نشاط مسجّل.";q.forEach(d=>{const e=d.data(),p=document.createElement("div");p.textContent=fmt(e.t)+" - "+(EV[e.type]||(String(e.type).startsWith("sec:")?"فتح: "+(()=>{const k=e.type.slice(4).split(":");return (SECN[k[0]]||k[0])+(k[1]?" ("+k[1]+")":"");})():e.type));ev.appendChild(p);});}catch{ev.textContent="تعذّر التحميل.";}});
+  const bb=mk(x.blocked?"إلغاء الحظر":"حظر","btn l",async()=>{bb.disabled=true;try{await updateDoc(doc(db,"users",x.id),{blocked:!x.blocked});load();}catch{say("am","فشل التعديل.","err");bb.disabled=false;}});
+  const br=mk("إزالة","btn r",async()=>{if(!confirm("هيتسجّل خروج "+nm+" من الموقع دلوقتي، وممكن يدخل تاني عادي. تكمّل؟"))return;
+    try{await updateDoc(doc(db,"users",x.id),{kickedAt:Date.now()});say("am","اتسجّل خروج "+nm+".","ok");load();}catch{say("am","فشل التعديل.","err");}});
+  const bd=mk(x.dup?"مش مكرر":"علّم كمكرر","btn l",async()=>{bd.disabled=true;try{await updateDoc(doc(db,"users",x.id),{dup:x.dup?deleteField():true});say("am",x.dup?"اتشال وسم التكرار.":"اتعلّم كحساب مكرر.","ok");load();}catch{say("am","فشل التعديل.","err");bd.disabled=false;}});
+  r.append(be,bb,br,bd);c.append(r,ev);return c;
+}
+// ---------- push notifications ----------
+let PN_TARGET="all",PN_UID=null;
+async function loadPush(){
+  try{const ts=await getDocs(collection(db,"pushTokens"));$("pnN").textContent=ts.size;}catch{$("pnN").textContent="?";}
+  try{const q=await getDocs(query(collection(db,"pushQueue"),orderBy("t","desc"),limit(5)));
+    const L=$("pnLog");L.textContent=q.empty?"مفيش إرسالات لسه.":"";
+    if(!q.empty){const h=document.createElement("div");h.innerHTML="<b>آخر الإرسالات:</b>";L.appendChild(h);}
+    q.forEach(d=>{const x=d.data(),p=document.createElement("div");
+      const st=x.status==="sent"?("اتبعت لـ "+(x.sent||0)+" (فشل "+(x.failed||0)+")"):(x.status==="sending"?"جاري الإرسال...":"في قائمة الانتظار");
+      p.textContent="• "+(x.title||"")+" — "+st+" — "+fmt(x.t);L.appendChild(p);});
+  }catch{}
+}
+$("pnSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{PN_TARGET=b.dataset.t;$("pnSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("pnOne").hidden=PN_TARGET!=="one";});
+$("pnQ").addEventListener("input",()=>{
+  const q=($("pnQ").value||"").trim().toLowerCase(),R=$("pnRes");R.textContent="";if(!q)return;
+  USERS.filter(x=>(((x.nick||"")+" "+((x.profile&&x.profile.name)||"")+" "+((x.profile&&x.profile.email)||"")).toLowerCase().includes(q))).slice(0,5).forEach(x=>{
+    const nm=x.nick||(x.profile&&x.profile.name)||"من غير اسم",em=(x.profile&&x.profile.email)||"";
+    const b=document.createElement("button");b.type="button";b.className="btn l";b.style.margin="2px";b.textContent=nm+" ("+em+")";
+    b.onclick=()=>{PN_UID=x.id;$("pnPick").textContent="المختار: "+nm+" — "+em;R.textContent="";$("pnQ").value="";};
+    R.appendChild(b);});
+});
+$("pnSend").onclick=async()=>{
+  const t=$("pnT").value.trim(),b=$("pnB").value.trim();
+  if(!t||!b){say("pnMsg","اكتب العنوان والنص الأول.","err");return;}
+  if(PN_TARGET==="one"&&!PN_UID){say("pnMsg","اختار المستخدم الأول.","err");return;}
+  $("pnSend").disabled=true;
+  try{
+    await addDoc(collection(db,"pushQueue"),{title:t,body:b,target:PN_TARGET==="all"?"all":PN_UID,by:auth.currentUser.email,t:Date.now(),status:"pending"});
+    say("pnMsg","اتسجّل الإشعار في قائمة الإرسال وهيوصل خلال دقايق.","ok");
+    $("pnT").value="";$("pnB").value="";PN_UID=null;$("pnPick").textContent="لم يتم اختيار مستخدم بعد.";
+    loadPush();
+  }catch(e){say("pnMsg","فشل التسجيل. جرّب تاني.","err");}
+  $("pnSend").disabled=false;
+};
+</script>
+</body>
+</html>
